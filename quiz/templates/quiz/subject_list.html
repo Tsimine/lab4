@@ -1,0 +1,15 @@
+{% extends "quiz/base.html" %}
+{% block content %}
+<h2>Выберите предмет</h2>
+{% for subject in subjects %}
+  <div class="card">
+    <h3>{{ subject.name }}</h3>
+    <p>Вопросов: {{ subject.question_count }}</p>
+    {% if subject.question_count %}
+      <a class="btn" href="{% url 'quiz:take_quiz' subject.id %}">Начать тест</a>
+    {% endif %}
+  </div>
+{% empty %}
+  <p>Предметов пока нет. Добавьте их в <a href="/admin/">админке</a>.</p>
+{% endfor %}
+{% endblock %}

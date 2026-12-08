@@ -1,0 +1,9 @@
+{% extends "quiz/base.html" %}
+{% block content %}
+<h2>Результат: {{ attempt.subject.name }}</h2>
+<div class="card">
+  <p>Верных ответов: <strong>{{ attempt.score }}</strong> из {{ attempt.total }} ({{ attempt.percent }}%)</p>
+</div>
+<a class="btn" href="{% url 'quiz:take_quiz' attempt.subject.id %}">Пройти ещё раз</a>
+<a href="{% url 'quiz:subject_list' %}">К списку предметов</a>
+{% endblock %}

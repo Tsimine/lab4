@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Подготовка к экзамену{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    .card { border: 1px solid #ccc; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    button, .btn { padding: .5rem 1rem; border: 0; border-radius: 6px; background: #2563eb; color: #fff; text-decoration: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1><a href="{% url 'quiz:subject_list' %}" style="color:inherit;text-decoration:none">Подготовка к экзамену</a></h1>
+  {% block content %}{% endblock %}
+</body>
+</html>
